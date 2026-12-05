@@ -21,6 +21,8 @@ let raf = 0;
 let mode = 'mod';
 let builtinReady = false;
 let builtinTimer = 0;
+let builtinSchema = [];
+let builtinValues = {};
 
 const BUILTIN_STYLES = [
     ['cadenza', 'Cadenza'], ['cappella', 'Cappella'], ['claddagh', 'Claddagh'],
@@ -353,6 +355,76 @@ const syncPerfAssets = async () => {
     }
 };
 
+const renderBuiltinSettings = () => {
+    settingsEl.innerHTML = '';
+    if (!builtinSchema.length) {
+        settingsEl.innerHTML = '<p class="hint">这个内置样式没有声明可调参数。</p>';
+        return;
+    }
+    for (const field of builtinSchema) {
+        const row = document.createElement('div');
+        row.className = 'row';
+        const label = document.createElement('label');
+        label.innerHTML = `<span>${field.key}</span><small>${field.type}</small>`;
+        row.appendChild(label);
+        const value = builtinValues[field.key];
+        if (field.type === 'boolean') {
+            const input = document.createElement('input');
+            input.type = 'checkbox';
+            input.checked = Boolean(value);
+            input.addEventListener('change', () => {
+                builtinValues[field.key] = input.checked;
+                preview.contentWindow?.__perf?.setStyleTuning?.({ [field.key]: input.checked });
+            });
+            row.appendChild(input);
+        } else if (field.type === 'number') {
+            const input = document.createElement('input');
+            input.type = 'range';
+            input.min = field.min ?? 0;
+            input.max = field.max ?? Math.max(1, Number(value) * 2 || 1);
+            input.step = field.step ?? 0.01;
+            input.value = Number(value) || 0;
+            const readout = document.createElement('small');
+            readout.textContent = String(input.value);
+            input.addEventListener('input', () => {
+                builtinValues[field.key] = Number(input.value);
+                readout.textContent = input.value;
+                preview.contentWindow?.__perf?.setStyleTuning?.({ [field.key]: Number(input.value) });
+            });
+            row.appendChild(input);
+            row.appendChild(readout);
+        } else {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = value == null ? '' : String(value);
+            input.addEventListener('input', () => {
+                builtinValues[field.key] = input.value;
+                preview.contentWindow?.__perf?.setStyleTuning?.({ [field.key]: input.value });
+            });
+            row.appendChild(input);
+        }
+        settingsEl.appendChild(row);
+    }
+};
+
+const loadBuiltinStyleSettings = () => {
+    const perf = preview.contentWindow?.__perf;
+    const info = perf?.styleSettings?.();
+    if (!info) return;
+    builtinValues = { ...(info.values || {}) };
+    const modKeys = info.modKeys || {};
+    builtinSchema = Object.keys(info.defaults || {}).map((key) => {
+        const value = info.defaults[key];
+        const meta = modKeys[key];
+        if (meta?.type === 'boolean' || typeof value === 'boolean') return { key, type: 'boolean' };
+        if (meta?.type === 'number' || typeof value === 'number') {
+            return { key, type: 'number', min: meta?.min ?? 0, max: meta?.max ?? Math.max(1, Number(value) * 2 || 1), step: meta?.step ?? 0.01 };
+        }
+        return { key, type: 'string' };
+    }).filter((field) => field.type !== 'string' || typeof info.defaults[field.key] === 'string');
+    renderBuiltinSettings();
+};
+
 const waitForBuiltin = () => {
     window.clearInterval(builtinTimer);
     builtinReady = false;
@@ -368,6 +440,7 @@ const waitForBuiltin = () => {
                 builtinReady = true;
                 await perf.playFrom(Math.max(0, player.currentTime || 0));
                 if (player.paused) perf.pause();
+                loadBuiltinStyleSettings();
                 setStatus(`就绪 · 内置 ${$('style').value} / ${$('bg').value}`, 'ok');
             } catch (error) {
                 setStatus(`内置样式启动失败：${error.message}`, 'err');
@@ -385,7 +458,7 @@ const loadBuiltin = async () => {
     $('builtin-box').hidden = false;
     schema = [];
     settings = {};
-    settingsEl.innerHTML = '<p class="hint">内置样式参数在 Folia 设置里，调试台暂不展开。</p>';
+    settingsEl.innerHTML = '<p class="hint">加载内置样式后生成参数面板…</p>';
     await syncPerfAssets();
     const scenario = JSON.stringify({ style: $('style').value, background: $('bg').value });
     preview.src = `/builtin/dev/perf/page.html?scenario=${encodeURIComponent(scenario)}&t=${Date.now()}`;
