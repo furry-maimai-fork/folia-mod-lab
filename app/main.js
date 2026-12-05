@@ -23,6 +23,7 @@ let builtinReady = false;
 let builtinTimer = 0;
 let builtinSchema = [];
 let builtinValues = {};
+let builtinBackgroundValues = {};
 
 const BUILTIN_STYLES = [
     ['cadenza', 'Cadenza'], ['cappella', 'Cappella'], ['claddagh', 'Claddagh'],
@@ -367,14 +368,16 @@ const renderBuiltinSettings = () => {
         const label = document.createElement('label');
         label.innerHTML = `<span>${field.key}</span><small>${field.type}</small>`;
         row.appendChild(label);
-        const value = builtinValues[field.key];
+        const store = field.background ? builtinBackgroundValues : builtinValues;
+        const value = store[field.key];
         if (field.type === 'boolean') {
             const input = document.createElement('input');
             input.type = 'checkbox';
             input.checked = Boolean(value);
             input.addEventListener('change', () => {
-                builtinValues[field.key] = input.checked;
-                preview.contentWindow?.__perf?.setStyleTuning?.({ [field.key]: input.checked });
+                store[field.key] = input.checked;
+                const api = field.background ? preview.contentWindow?.__perf?.setBackgroundTuning : preview.contentWindow?.__perf?.setStyleTuning;
+                api?.({ [field.key]: input.checked });
             });
             row.appendChild(input);
         } else if (field.type === 'number') {
@@ -387,9 +390,10 @@ const renderBuiltinSettings = () => {
             const readout = document.createElement('small');
             readout.textContent = String(input.value);
             input.addEventListener('input', () => {
-                builtinValues[field.key] = Number(input.value);
+                store[field.key] = Number(input.value);
                 readout.textContent = input.value;
-                preview.contentWindow?.__perf?.setStyleTuning?.({ [field.key]: Number(input.value) });
+                const api = field.background ? preview.contentWindow?.__perf?.setBackgroundTuning : preview.contentWindow?.__perf?.setStyleTuning;
+                api?.({ [field.key]: Number(input.value) });
             });
             row.appendChild(input);
             row.appendChild(readout);
@@ -398,8 +402,9 @@ const renderBuiltinSettings = () => {
             input.type = 'text';
             input.value = value == null ? '' : String(value);
             input.addEventListener('input', () => {
-                builtinValues[field.key] = input.value;
-                preview.contentWindow?.__perf?.setStyleTuning?.({ [field.key]: input.value });
+                store[field.key] = input.value;
+                const api = field.background ? preview.contentWindow?.__perf?.setBackgroundTuning : preview.contentWindow?.__perf?.setStyleTuning;
+                api?.({ [field.key]: input.value });
             });
             row.appendChild(input);
         }
@@ -413,15 +418,25 @@ const loadBuiltinStyleSettings = () => {
     if (!info) return;
     builtinValues = { ...(info.values || {}) };
     const modKeys = info.modKeys || {};
-    builtinSchema = Object.keys(info.defaults || {}).map((key) => {
-        const value = info.defaults[key];
-        const meta = modKeys[key];
-        if (meta?.type === 'boolean' || typeof value === 'boolean') return { key, type: 'boolean' };
-        if (meta?.type === 'number' || typeof value === 'number') {
-            return { key, type: 'number', min: meta?.min ?? 0, max: meta?.max ?? Math.max(1, Number(value) * 2 || 1), step: meta?.step ?? 0.01 };
-        }
-        return { key, type: 'string' };
-    }).filter((field) => field.type !== 'string' || typeof info.defaults[field.key] === 'string');
+    const makeFields = (source, prefix, background) => Object.keys(source.defaults || {}).map((key) => {
+        const value = source.defaults[key];
+        const meta = (source.modKeys || {})[key];
+        const field = { key, uid: `${prefix}${key}`, background, label: key };
+        if (meta?.type === 'boolean' || typeof value === 'boolean') field.type = 'boolean';
+        else if (meta?.type === 'number' || typeof value === 'number') {
+            field.type = 'number';
+            field.min = meta?.min ?? 0;
+            field.max = meta?.max ?? Math.max(1, Number(value) * 2 || 1);
+            field.step = meta?.step ?? 0.01;
+        } else field.type = 'string';
+        return field;
+    }).filter((field) => field.type !== 'string' || typeof source.defaults[field.key] === 'string');
+    builtinSchema = makeFields(info, 'style.', false);
+    const bgInfo = preview.contentWindow?.__perf?.backgroundSettings?.();
+    if (bgInfo) {
+        builtinBackgroundValues = { ...(bgInfo.values || {}) };
+        builtinSchema = builtinSchema.concat(makeFields(bgInfo, 'bg.', true));
+    }
     renderBuiltinSettings();
 };
 
