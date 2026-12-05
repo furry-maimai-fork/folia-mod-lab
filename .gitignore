@@ -1,0 +1,7 @@
+﻿node_modules/
+data/
+test-*.wav
+test-*.lrc
+shot-*.png
+mods/*
+!mods/README.md
