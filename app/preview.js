@@ -217,7 +217,7 @@ const boot = async () => {
     booted = true;
     empty.textContent = '加载模组…';
     try {
-        const module = await import(`/mods/${encodeURIComponent(modDir)}/client.mjs?t=${Date.now()}`);
+        const module = await import(`mods/${encodeURIComponent(modDir)}/client.mjs?t=${Date.now()}`);
         await module.default(folium);
         const visualizer = entries.visualizers[0] || null;
         const background = entries.backgrounds[0] || null;

@@ -37,6 +37,16 @@ folia-mod-lab/
   data/perf-song/     # 内置样式运行时素材，上传后写入
 ```
 
+## 部署到 GitHub Pages（纯静态）
+
+内置样式和上传功能不需要 Node：歌词写入 sessionStorage，音频用浏览器 blob URL，内置样式 iframe 通过 ?labAudio= 读取。仓库自带 .github/workflows/pages.yml，把 pp/ 整个目录发到 GitHub Pages 即可。
+
+- Pages 地址形如 https://<user>.github.io/folia-mod-lab/ 也能用（路径已改成相对）；
+- 模组目录需要本地 
+ode server.mjs，Pages 上没有文件系统扫描；
+- 想本地模拟 Pages：
+px serve app 或 python -m http.server -d app。
+
 ## 使用
 
 1. 上传 `.lrc` / `.txt` / `.json` 歌词；

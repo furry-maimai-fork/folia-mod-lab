@@ -158,7 +158,7 @@ const maybeInit = (force = false) => {
 const loadMods = async () => {
     setStatus('扫描 mods/…');
     try {
-        const response = await fetch('/api/mods', { cache: 'no-store' });
+        const response = await fetch('api/mods', { cache: 'no-store' });
         const data = await response.json();
         mods = data.mods || [];
         modSelect.innerHTML = '';
@@ -185,7 +185,7 @@ const loadMod = (mod) => {
     schema = [];
     settings = {};
     settingsEl.innerHTML = '<p class="hint">等待模组注册设置…</p>';
-    preview.src = `/preview.html?dir=${encodeURIComponent(mod.dir)}&t=${Date.now()}`;
+    preview.src = `preview.html?dir=${encodeURIComponent(mod.dir)}&t=${Date.now()}`;
     setStatus(`加载 ${mod.name}…`);
 };
 
@@ -338,22 +338,15 @@ const perfLyricsPayload = () => {
 };
 
 const syncPerfAssets = async () => {
-    if (!lines.length || !audioUrl) return;
+    if (!lines.length || !audioUrl) return '';
+    // 纯静态部署也能工作：歌词放 sessionStorage，音频直接用当前页面的 blob URL，
+    // 内置样式 iframe 从 ?labAudio= 拿。GitHub Pages 上不需要 Node 写文件接口。
     try {
-        await fetch('/api/perf/lyrics', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify(perfLyricsPayload()),
-        });
-        const blob = await (await fetch(audioUrl)).blob();
-        await fetch('/api/perf/audio', {
-            method: 'POST',
-            headers: { 'content-type': blob.type || 'audio/wav' },
-            body: blob,
-        });
+        sessionStorage.setItem('folia-lab-lyrics', JSON.stringify(perfLyricsPayload()));
     } catch (error) {
-        setStatus(`内置样式素材上传失败：${error.message}`, 'err');
+        setStatus(`歌词写入失败：${error.message}`, 'err');
     }
+    return audioUrl;
 };
 
 const renderBuiltinSettings = () => {
@@ -484,9 +477,9 @@ const loadBuiltin = async () => {
     schema = [];
     settings = {};
     settingsEl.innerHTML = '<p class="hint">加载内置样式后生成参数面板…</p>';
-    await syncPerfAssets();
+    const labAudio = await syncPerfAssets();
     const scenario = JSON.stringify({ style: $('style').value, background: $('bg').value });
-    preview.src = `/builtin/dev/perf/page.html?scenario=${encodeURIComponent(scenario)}&t=${Date.now()}`;
+    preview.src = `builtin/page.html?scenario=${encodeURIComponent(scenario)}&labAudio=${encodeURIComponent(labAudio || '')}&t=${Date.now()}`;
 };
 
 const loadModMode = () => {
