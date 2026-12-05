@@ -1,0 +1,49 @@
+import { n as __exportAll } from "./rolldown-runtime-DC62tzP2.js";
+import { t as createLucideIcon } from "./createLucideIcon-CIOTlMsf.js";
+//#region node_modules/lucide-react/dist/esm/icons/orbit.mjs
+/**
+* @license lucide-react v1.48.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var orbit_exports = /* @__PURE__ */ __exportAll({
+	__iconData: () => __iconData,
+	default: () => Orbit
+});
+var __iconData = {
+	name: "orbit",
+	size: 24,
+	node: [
+		["path", {
+			d: "M20.341 6.484A10 10 0 0 1 10.266 21.85",
+			key: "1enhxb"
+		}],
+		["path", {
+			d: "M3.659 17.516A10 10 0 0 1 13.74 2.152",
+			key: "1crzgf"
+		}],
+		["circle", {
+			cx: "12",
+			cy: "12",
+			r: "3",
+			key: "1v7zrd"
+		}],
+		["circle", {
+			cx: "19",
+			cy: "5",
+			r: "2",
+			key: "mhkx31"
+		}],
+		["circle", {
+			cx: "5",
+			cy: "19",
+			r: "2",
+			key: "v8kfzx"
+		}]
+	]
+};
+__iconData.node;
+var Orbit = createLucideIcon(__iconData);
+//#endregion
+export { orbit_exports as n, Orbit as t };

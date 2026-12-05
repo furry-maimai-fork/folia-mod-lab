@@ -1,0 +1,39 @@
+import { t as createLucideIcon } from "./createLucideIcon-CIOTlMsf.js";
+//#region node_modules/lucide-react/dist/esm/icons/arrow-down-a-z.mjs
+/**
+* @license lucide-react v1.48.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData = {
+	name: "arrow-down-a-z",
+	size: 24,
+	node: [
+		["path", {
+			d: "m3 16 4 4 4-4",
+			key: "1co6wj"
+		}],
+		["path", {
+			d: "M7 20V4",
+			key: "1yoxec"
+		}],
+		["path", {
+			d: "M20 8h-5",
+			key: "1vsyxs"
+		}],
+		["path", {
+			d: "M15 10V6.5a2.5 2.5 0 0 1 5 0V10",
+			key: "ag13bf"
+		}],
+		["path", {
+			d: "M15 14h5l-5 6h5",
+			key: "ur5jdg"
+		}]
+	],
+	aliases: ["arrow-down-az"]
+};
+__iconData.node;
+var ArrowDownAZ = createLucideIcon(__iconData);
+//#endregion
+export { __iconData, ArrowDownAZ as default };

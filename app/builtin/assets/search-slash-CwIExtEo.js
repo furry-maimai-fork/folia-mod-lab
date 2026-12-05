@@ -1,0 +1,32 @@
+import { t as createLucideIcon } from "./createLucideIcon-CIOTlMsf.js";
+//#region node_modules/lucide-react/dist/esm/icons/search-slash.mjs
+/**
+* @license lucide-react v1.48.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData = {
+	name: "search-slash",
+	size: 24,
+	node: [
+		["path", {
+			d: "m13.5 8.5-5 5",
+			key: "1cs55j"
+		}],
+		["circle", {
+			cx: "11",
+			cy: "11",
+			r: "8",
+			key: "4ej97u"
+		}],
+		["path", {
+			d: "m21 21-4.3-4.3",
+			key: "1qie3q"
+		}]
+	]
+};
+__iconData.node;
+var SearchSlash = createLucideIcon(__iconData);
+//#endregion
+export { __iconData, SearchSlash as default };

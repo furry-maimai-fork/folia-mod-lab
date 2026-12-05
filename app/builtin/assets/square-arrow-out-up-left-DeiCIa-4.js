@@ -1,0 +1,31 @@
+import { t as createLucideIcon } from "./createLucideIcon-CIOTlMsf.js";
+//#region node_modules/lucide-react/dist/esm/icons/square-arrow-out-up-left.mjs
+/**
+* @license lucide-react v1.48.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData = {
+	name: "square-arrow-out-up-left",
+	size: 24,
+	node: [
+		["path", {
+			d: "M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6",
+			key: "14mv1t"
+		}],
+		["path", {
+			d: "m3 3 9 9",
+			key: "rks13r"
+		}],
+		["path", {
+			d: "M3 9V3h6",
+			key: "ira0h2"
+		}]
+	],
+	aliases: ["arrow-up-left-from-square"]
+};
+__iconData.node;
+var SquareArrowOutUpLeft = createLucideIcon(__iconData);
+//#endregion
+export { __iconData, SquareArrowOutUpLeft as default };

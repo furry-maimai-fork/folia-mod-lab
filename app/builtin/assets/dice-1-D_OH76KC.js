@@ -1,0 +1,28 @@
+import { t as createLucideIcon } from "./createLucideIcon-CIOTlMsf.js";
+//#region node_modules/lucide-react/dist/esm/icons/dice-1.mjs
+/**
+* @license lucide-react v1.48.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData = {
+	name: "dice-1",
+	size: 24,
+	node: [["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2",
+		ry: "2",
+		key: "1m3agn"
+	}], ["path", {
+		d: "M12 12h.01",
+		key: "1mp3jc"
+	}]]
+};
+__iconData.node;
+var Dice1 = createLucideIcon(__iconData);
+//#endregion
+export { __iconData, Dice1 as default };

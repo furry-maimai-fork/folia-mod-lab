@@ -1,0 +1,36 @@
+import { t as createLucideIcon } from "./createLucideIcon-CIOTlMsf.js";
+//#region node_modules/lucide-react/dist/esm/icons/user-round-arrow-left.mjs
+/**
+* @license lucide-react v1.48.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData = {
+	name: "user-round-arrow-left",
+	size: 24,
+	node: [
+		["path", {
+			d: "m19 16-3 3",
+			key: "lp3y45"
+		}],
+		["path", {
+			d: "M2 21a8 8 0 0 1 12.664-6.5",
+			key: "1ap0vn"
+		}],
+		["path", {
+			d: "M22 19h-6l3 3",
+			key: "13fjle"
+		}],
+		["circle", {
+			cx: "10",
+			cy: "8",
+			r: "5",
+			key: "o932ke"
+		}]
+	]
+};
+__iconData.node;
+var UserRoundArrowLeft = createLucideIcon(__iconData);
+//#endregion
+export { __iconData, UserRoundArrowLeft as default };

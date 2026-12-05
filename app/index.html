@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Folia Mod Lab</title>
+    <link rel="stylesheet" href="/lab.css" />
+</head>
+<body>
+    <header class="lab-head">
+        <div>
+            <h1>Folia Mod Lab</h1>
+            <p>背景 / 歌词动画模组调试台</p>
+        </div>
+        <div class="lab-status" id="status">等待素材</div>
+    </header>
+
+    <main class="lab-main">
+        <aside class="lab-side">
+            <section class="card">
+                <h2>1. 素材</h2>
+                <label class="file">
+                    <span>歌词文件 <b>*</b></span>
+                    <input id="lyrics" type="file" accept=".lrc,.txt,.json,.yrc" />
+                    <small id="lyrics-name">LRC / TXT / JSON</small>
+                </label>
+                <label class="file">
+                    <span>音频文件 <b>*</b></span>
+                    <input id="audio" type="file" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a" />
+                    <small id="audio-name">mp3 / wav / flac / ogg</small>
+                </label>
+                <label class="file">
+                    <span>字体文件（可选）</span>
+                    <input id="font" type="file" accept=".ttf,.otf,.woff,.woff2" />
+                    <small id="font-name">覆盖模组字体</small>
+                </label>
+            </section>
+
+            <section class="card">
+                <h2>2. 预览对象</h2>
+                <select id="mode">
+                    <option value="mod">模组（mods/）</option>
+                    <option value="builtin">Folia 内置样式</option>
+                </select>
+                <div id="mod-box">
+                    <select id="mod"></select>
+                    <p class="hint" id="mod-hint">把模组文件夹放进 <code>mods/</code>，刷新页面。</p>
+                    <button id="reload-mods" type="button" class="ghost">重新扫描 mods/</button>
+                </div>
+                <div id="builtin-box" hidden>
+                    <label class="file"><span>歌词样式</span><select id="style"></select></label>
+                    <label class="file"><span>背景</span><select id="bg"></select></label>
+                    <button id="load-builtin" type="button">加载内置样式</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>3. 设置</h2>
+                <div id="settings" class="settings"><p class="hint">选择模组后自动生成。</p></div>
+            </section>
+        </aside>
+
+        <section class="lab-stage-wrap">
+            <div class="lab-stage-head">
+                <div class="transport">
+                    <button id="play" type="button">播放</button>
+                    <span id="time">0.00 / 0.00</span>
+                    <input id="seek" type="range" min="0" max="1000" value="0" />
+                </div>
+                <div class="stage-actions">
+                    <button id="fit" type="button" class="ghost">1280×720</button>
+                    <button id="free" type="button" class="ghost">自适应</button>
+                </div>
+            </div>
+            <div class="lab-stage" id="stage-wrap">
+                <iframe id="preview" title="preview" src="/preview.html"></iframe>
+            </div>
+            <audio id="player" preload="auto"></audio>
+        </section>
+    </main>
+
+    <script type="module" src="/main.js"></script>
+</body>
+</html>

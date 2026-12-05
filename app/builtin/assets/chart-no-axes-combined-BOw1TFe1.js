@@ -1,0 +1,42 @@
+import { t as createLucideIcon } from "./createLucideIcon-CIOTlMsf.js";
+//#region node_modules/lucide-react/dist/esm/icons/chart-no-axes-combined.mjs
+/**
+* @license lucide-react v1.48.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData = {
+	name: "chart-no-axes-combined",
+	size: 24,
+	node: [
+		["path", {
+			d: "M12 16v5",
+			key: "zza2cw"
+		}],
+		["path", {
+			d: "M16 14.639V21",
+			key: "1s85h0"
+		}],
+		["path", {
+			d: "M20 10.656V21",
+			key: "q45596"
+		}],
+		["path", {
+			d: "m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15",
+			key: "1fw8x9"
+		}],
+		["path", {
+			d: "M4 18.463V21",
+			key: "1otddq"
+		}],
+		["path", {
+			d: "M8 14.656V21",
+			key: "1t2idw"
+		}]
+	]
+};
+__iconData.node;
+var ChartNoAxesCombined = createLucideIcon(__iconData);
+//#endregion
+export { __iconData, ChartNoAxesCombined as default };

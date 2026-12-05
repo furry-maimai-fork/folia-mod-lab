@@ -1,0 +1,20 @@
+import { t as createLucideIcon } from "./createLucideIcon-CIOTlMsf.js";
+//#region node_modules/lucide-react/dist/esm/icons/lens-concave.mjs
+/**
+* @license lucide-react v1.48.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData = {
+	name: "lens-concave",
+	size: 24,
+	node: [["path", {
+		d: "M7 2a1 1 0 0 0-.8 1.6 14 14 0 0 1 0 16.8A1 1 0 0 0 7 22h10a1 1 0 0 0 .8-1.6 14 14 0 0 1 0-16.8A1 1 0 0 0 17 2z",
+		key: "109j23"
+	}]]
+};
+__iconData.node;
+var LensConcave = createLucideIcon(__iconData);
+//#endregion
+export { __iconData, LensConcave as default };

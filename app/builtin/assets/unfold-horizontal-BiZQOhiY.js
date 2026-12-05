@@ -1,0 +1,50 @@
+import { t as createLucideIcon } from "./createLucideIcon-CIOTlMsf.js";
+//#region node_modules/lucide-react/dist/esm/icons/unfold-horizontal.mjs
+/**
+* @license lucide-react v1.48.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData = {
+	name: "unfold-horizontal",
+	size: 24,
+	node: [
+		["path", {
+			d: "M16 12h6",
+			key: "15xry1"
+		}],
+		["path", {
+			d: "M8 12H2",
+			key: "1jqql6"
+		}],
+		["path", {
+			d: "M12 2v2",
+			key: "tus03m"
+		}],
+		["path", {
+			d: "M12 8v2",
+			key: "1woqiv"
+		}],
+		["path", {
+			d: "M12 14v2",
+			key: "8jcxud"
+		}],
+		["path", {
+			d: "M12 20v2",
+			key: "1lh1kg"
+		}],
+		["path", {
+			d: "m19 15 3-3-3-3",
+			key: "wjy7rq"
+		}],
+		["path", {
+			d: "m5 9-3 3 3 3",
+			key: "j64kie"
+		}]
+	]
+};
+__iconData.node;
+var UnfoldHorizontal = createLucideIcon(__iconData);
+//#endregion
+export { __iconData, UnfoldHorizontal as default };

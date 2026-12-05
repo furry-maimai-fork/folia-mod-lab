@@ -1,0 +1,30 @@
+import { t as createLucideIcon } from "./createLucideIcon-CIOTlMsf.js";
+//#region node_modules/lucide-react/dist/esm/icons/bluetooth-searching.mjs
+/**
+* @license lucide-react v1.48.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData = {
+	name: "bluetooth-searching",
+	size: 24,
+	node: [
+		["path", {
+			d: "m7 7 10 10-5 5V2l5 5L7 17",
+			key: "1q5490"
+		}],
+		["path", {
+			d: "M20.83 14.83a4 4 0 0 0 0-5.66",
+			key: "k8tn1j"
+		}],
+		["path", {
+			d: "M18 12h.01",
+			key: "yjnet6"
+		}]
+	]
+};
+__iconData.node;
+var BluetoothSearching = createLucideIcon(__iconData);
+//#endregion
+export { __iconData, BluetoothSearching as default };

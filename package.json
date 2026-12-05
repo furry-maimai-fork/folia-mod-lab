@@ -1,0 +1,10 @@
+{
+    "name": "folia-mod-lab",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Folia 背景 / 歌词动画模组调试台",
+    "scripts": {
+        "start": "node server.mjs"
+    }
+}
