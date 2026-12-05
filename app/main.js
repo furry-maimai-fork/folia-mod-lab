@@ -441,6 +441,16 @@ const waitForBuiltin = () => {
                 await perf.playFrom(Math.max(0, player.currentTime || 0));
                 if (player.paused) perf.pause();
                 loadBuiltinStyleSettings();
+                if (fontUrl) {
+                    try {
+                        const win = preview.contentWindow;
+                        const face = new win.FontFace('LabCustomFont', `url("${fontUrl}")`);
+                        win.document.fonts.add(await face.load());
+                        perf.setFontFamily?.('LabCustomFont');
+                    } catch (error) {
+                        console.warn('[lab] builtin font', error);
+                    }
+                }
                 setStatus(`就绪 · 内置 ${$('style').value} / ${$('bg').value}`, 'ok');
             } catch (error) {
                 setStatus(`内置样式启动失败：${error.message}`, 'err');
@@ -520,7 +530,19 @@ $('font').addEventListener('change', async (event) => {
     fontUrl = URL.createObjectURL(file);
     fontFamily = 'LabCustomFont';
     $('font-name').textContent = file.name;
-    preview.contentWindow?.postMessage({ type: 'font', family: fontFamily, url: fontUrl }, '*');
+    if (mode === 'builtin' && preview.contentWindow) {
+        try {
+            const win = preview.contentWindow;
+            const face = new win.FontFace(fontFamily, `url("${fontUrl}")`);
+            const loaded = await face.load();
+            win.document.fonts.add(loaded);
+            win.__perf?.setFontFamily?.(fontFamily);
+        } catch (error) {
+            setStatus(`字体加载失败：${error.message}`, 'err');
+        }
+    } else {
+        preview.contentWindow?.postMessage({ type: 'font', family: fontFamily, url: fontUrl }, '*');
+    }
 });
 
 $('play').addEventListener('click', async () => {
